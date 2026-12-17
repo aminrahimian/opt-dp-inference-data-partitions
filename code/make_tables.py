@@ -63,7 +63,7 @@ s += table(
     "Powers for balanced Gaussian designs, $N=200$, $\\Delta=0.2$, $\\varepsilon=0.5$, and significance level $0.05$. The reference power for the test based on a pooled statistic privatized once is $0.764019$. All center-level tests use the same privatized statistics.",
     "tab:power",
     "rrrrr",
-    "$m$ & $n_i$ & Likelihood ratio & Sum & Clipped sum",
+    "$m$ & $n_i$ & Likelihood ratio & Raw sum & Clipped sum",
     rows,
 )
 s += "\\clearpage\n"
@@ -91,7 +91,7 @@ s += table(
     "Assignment of the fixed multisets in Table~\\ref{tab:base}. Absolute worst-case MSEs and ratios to the inverse-variance MSE are shown together. The same-order equal-weight case is deliberately extreme; its MSE exceeds the constant estimator's $1/4$. The variance-scaled minimum rule remains near the optimum in both assignments.",
     "tab:assignments",
     "llrr",
-    "Assignment & Weighting rule & MSE & MSE / optimum",
+    "Assignment & Weighting rule & MSE & MSE / minimum linear MSE",
     rows,
 )
 b = df("base_configuration")
@@ -118,10 +118,10 @@ rows = [
     for r in a.sort_values(["epsilon", "m"]).itertuples()
 ]
 s += table(
-    "Finite-sample threshold comparison for the likelihood-ratio test at significance level $0.05$. Positive differences favor fixed $c=0.05$; they occur in five of fifteen designs. $N=200$ and $\\Delta=0.2$ throughout.",
+    "Likelihood-ratio power at significance level $0.05$ for two pre-noise thresholds. The difference is power at fixed $c=0.05$ minus power at the linear optimum, calculated before rounding. It is positive in five of fifteen designs. $N=200$ and $\\Delta=0.2$ throughout.",
     "tab:clipping-choices",
     "rrrrr",
-    "$\\varepsilon$ & $m$ & $k^\\star$ & Fixed $c=0.05$ & Difference",
+    "$\\varepsilon$ & $m$ & Power at $k^\\star$ & Power at $c=0.05$ & Difference",
     rows,
 )
 e = df("estimation_monte_carlo")
