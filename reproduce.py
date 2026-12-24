@@ -78,7 +78,7 @@ def build(stage, full):
         shutil.copytree(ROOT / "data", stage / "data")
     run("code/make_tables.py")
     run("code/make_figures.py")
-    expected = ["fig1_power", "fig2_mse", "fig3_weights"] + [
+    expected = ["fig1_partition", "fig2_weights"] + [
         f"figS{i}" for i in range(1, 11)
     ]
     out = ROOT / "outputs"
@@ -94,7 +94,8 @@ def build(stage, full):
     for folder in folders:
         shutil.copytree(stage / folder, out / folder, dirs_exist_ok=True)
     print(
-        "Wrote 13 figure PDFs and the eight original numerical tables under outputs/."
+        f"Wrote {len(expected)} figure PDFs and the eight original numerical tables "
+        "under outputs/."
     )
 
 

@@ -47,7 +47,7 @@ for path, title in [("balanced", "Balanced sizes"), ("unequal", "Unequal sizes")
         + r" \\"
     )
 s += table(
-    "Maximum absolute differences between local-power expressions and numerically calibrated powers in Figure~\\ref{fig:partition-power}. The table reports numerically evaluated discrepancies for the displayed\nfinite designs.",
+    "Maximum absolute differences between local-power expressions and numerically calibrated powers in panels (a) and (b) of Figure~\\ref{fig:partition-power}. The table reports numerically evaluated discrepancies for the displayed\nfinite designs.",
     "tab:approximation",
     "lrr",
     "Design & Sum test & Likelihood-ratio test",

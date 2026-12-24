@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate local-power formulas at the finite designs used in Figure 1.
+"""Evaluate local-power formulas for the designs in Figure 1(a) and (b).
 
 This is a numerical comparison, not a uniform finite-sample error bound.
 Fisher information is evaluated at reference location zero and refined twice.

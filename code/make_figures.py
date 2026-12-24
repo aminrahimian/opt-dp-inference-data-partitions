@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate each panel separately from archived numerical data; assemble panels with PyMuPDF."""
+"""Generate the main and supplementary figures from archived numerical data."""
 
 from pathlib import Path
 
@@ -11,6 +11,8 @@ matplotlib.use("Agg")
 import fitz
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+
+from partition_figure import partition_figure
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -132,74 +134,9 @@ def weightlines(a, d, x):
 
 
 # Figure 1
-D = read("multicenter_power")
-f, a = panel("(a)")
-for col, sty, m, lab in [
-    ("vector_power", "-", "o", "Center-level: likelihood ratio"),
-    ("sum_power", "--", "s", "Center-level: sum"),
-    ("pooled_power", "-.", None, "Central: pooled statistic"),
-]:
-    a.plot(D.m, D[col], ls=sty, marker=m, label=lab)
-logs(a, ticks=[1, 5, 20, 50, 200])
-a.set_ylim(0.08, 0.82)
-a.set_xlabel(r"Number of centers $m$")
-a.set_ylabel("Power at size 0.05")
-legend(a, "legend1", height=0.25, ncol=3)
-save(f, "fig1a")
-D = read("heterogeneous_testing_power").query("path=='size'")
-f, a = panel("(b)")
-for col, sty, m in [
-    ("lr_power", "-", "o"),
-    ("sum_power", "--", "s"),
-    ("central_power", "-.", None),
-]:
-    a.plot(D.n_large, D[col], ls=sty, marker=m)
-a.set_ylim(0.32, 0.82)
-a.set_xticks([20, 24, 28, 32, 36, 38])
-a.set_xlabel(r"Larger-center size $n_{\rm large}$")
-a.set_ylabel("Power at size 0.05")
-save(f, "fig1b")
-assemble("fig1_power", ["fig1a", "fig1b"], ["legend1"])
-# Figure 2, two distinct comparisons, one compact two-row legend per panel.
-D = read("privacy_settings_mean_risk")
-f, a = panel("(a)")
-for col, sty, m, lab in [
-    ("center_MSE", "-", "o", "Center-level"),
-    ("local_MSE", "--", None, "Local"),
-    ("central_MSE", "-.", None, "Central"),
-    ("nonprivate_MSE", ":", None, "Nonprivate"),
-]:
-    a.plot(D.m, D[col], ls=sty, marker=m, markevery=3, label=lab)
-logs(a, ticks=[1, 10, 100, 1000])
-logs(a, "y", [0.00025, 0.001, 0.004, 0.01])
-a.set_ylim(0.00019, 0.012)
-a.set_xlabel(r"Number of centers $m$")
-a.set_ylabel("Worst-case MSE")
-legend(a, "legend2a", width=3.25, height=0.37, ncol=2)
-save(f, "fig2a")
-D = read("unbalanced_MSE_comparison")
-f, a = panel("(b)")
-for e, sty in zip([0.005, 0.05, 0.5], ["-", "--", "-."]):
-    t = D[D.epsilon == e]
-    a.plot(
-        t.largest_center_fraction,
-        t.MSE_inflation,
-        ls=sty,
-        label=rf"$\varepsilon={e:g}$",
-    )
-t = D[D.epsilon == 0.005]
-a.plot(t.largest_center_fraction, t.privacy_limit_MSE_inflation, ls=":", label=r"$1/H$")
-logs(a, "y", [1, 2, 5, 10])
-a.set_ylim(0.95, 10.6)
-a.set_xticks([0.1, 0.3, 0.5, 0.7, 0.9])
-a.set_xlabel(r"Largest-center fraction $n_{\max}/N$")
-a.set_ylabel(r"MSE ratio $R_C/R_P$")
-legend(a, "legend2b", width=3.25, height=0.37, ncol=2)
-save(f, "fig2b")
-# combine two legends beside each other, without rescaling their text.
-assemble("legend2", ["legend2a", "legend2b"])
-assemble("fig2_mse", ["fig2a", "fig2b"], ["legend2"])
-# Figure 3
+save(partition_figure(read), "fig1_partition")
+
+# Figure 2
 D = read("weighting_common_budget")
 f, a = panel("(a)")
 weightlines(a, D, "epsilon")
@@ -208,8 +145,8 @@ logs(a, "y", [1, 2, 5, 10, 30])
 a.set_ylim(0.92, 37)
 a.set_xlabel(r"Common privacy budget $\varepsilon$")
 a.set_ylabel(r"MSE / minimum linear MSE")
-legend(a, "legend3", height=0.4, ncol=3)
-save(f, "fig3a")
+legend(a, "legend2", height=0.4, ncol=3)
+save(f, "fig2a")
 D = read("weighting_heterogeneous_budget")
 f, a = panel("(b)")
 weightlines(a, D, "h")
@@ -217,8 +154,8 @@ a.set_xlim(0, 1)
 a.set_ylim(0.65, 1.04 * max(D.sample_size_ratio.max(), D.equal_ratio.max()))
 a.set_xlabel(r"Budget heterogeneity $h$")
 a.set_ylabel("MSE / minimum linear MSE")
-save(f, "fig3b")
-assemble("fig3_weights", ["fig3a", "fig3b"], ["legend3"])
+save(f, "fig2b")
+assemble("fig2_weights", ["fig2a", "fig2b"], ["legend2"])
 
 
 # Supplementary panels, each retains its relevant legend.
@@ -398,5 +335,5 @@ a.set_ylabel("Likelihood-ratio minus count power")
 save(f, "figS10_panel")
 assemble("figS10", ["figS10_panel"])
 print(
-    "Generated 3 main figures and 10 supplementary figures from saved numerical data."
+    "Generated 2 main figures and 10 supplementary figures from saved numerical data."
 )

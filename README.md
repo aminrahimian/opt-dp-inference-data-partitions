@@ -43,11 +43,13 @@ For a common Bernoulli mean, use `bernoulli_release(x, epsilon, rng)` once per c
 
 | Command | Result |
 | --- | --- |
-| `python reproduce.py` | Build 13 figure PDFs in `outputs/figures/` and the LaTeX source for Tables 1–8 in `outputs/tables/numerical_tables.tex` from saved numbers. |
+| `python reproduce.py` | Build 12 figure PDFs in `outputs/figures/` and the LaTeX source for Tables 1–8 in `outputs/tables/numerical_tables.tex` from saved numbers. |
 | `python reproduce.py --full` | Recompute the model calculations, seeded simulations and additional comparisons, check 40 reference CSV files, then build the displays. Allow several minutes on a CPU. |
 | `python extensions/check.py` | Run focused checks on the release density derivative, calibration, power and saved comparisons. |
 | `python extensions/benchmark.py` | Measure calibration and power computation locally. Timings depend on hardware and software and are excluded from numerical checks. |
 | `python estimation/estimate.py --verify-uci` | Optionally download the public UCI archive in memory and verify the four [aggregate counts](estimation/heart_counts.csv). |
+
+The main figures are `fig1_partition.pdf` (Gaussian testing power and Bernoulli estimation error) and `fig2_weights.pdf` (weighting rules). The ten supplementary figures are `figS1.pdf` through `figS10.pdf`.
 
 Both reproduction commands use a temporary directory, work offline after installation and replace corresponding files only under `outputs/`. The full run also writes `outputs/data/`, `outputs/validation/`, `outputs/extensions/results/` and `outputs/estimation/results/`. The table source uses `booktabs`, `longtable` and cross-references to the paper. Check numerical values rather than PDF bytes because metadata and rendering can vary. Keep Python assertions enabled.
 
@@ -59,9 +61,9 @@ The [main calculations](code/backend/) produce the [reference data](data/). [Ana
 
 | Display | Primary files in `data/` |
 | --- | --- |
-| Figure 1 | `multicenter_power.csv`, `heterogeneous_testing_power.csv` |
-| Figure 2 | `privacy_settings_mean_risk.csv`, `unbalanced_MSE_comparison.csv` |
-| Figure 3 | `weighting_common_budget.csv`, `weighting_heterogeneous_budget.csv` |
+| Figure 1(a) and (b) | `multicenter_power.csv`, `heterogeneous_testing_power.csv` |
+| Figure 1(c) and (d) | `privacy_settings_mean_risk.csv`, `unbalanced_MSE_comparison.csv` |
+| Figure 2 | `weighting_common_budget.csv`, `weighting_heterogeneous_budget.csv` |
 | S1 | `heterogeneous_testing_power.csv` |
 | S2 | `clipping_power_comparisons.csv` |
 | S3 | `release_likelihood.csv`, `multicenter_power.csv` |

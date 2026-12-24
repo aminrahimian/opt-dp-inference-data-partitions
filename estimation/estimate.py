@@ -41,7 +41,7 @@ def design(n, eps):
 
 
 def budgets(h):
-    """Figure 3(b), with h=0 common budgets and h=1 the base design."""
+    """Figure 2(b), with h=0 common budgets and h=1 the base design."""
     g = np.exp(np.mean(np.log(BASE_EPS)))
     return g * (BASE_EPS / g) ** h
 
@@ -151,7 +151,7 @@ def projected_mse(n, eps, w, theta, step=0.5, cutoff=3200):
 
     E[g(Y)] = g(0) + integral from 0 to 1 of 2(x-theta) P(Y>x) dx.
     Use characteristic-function inversion and integrate over x analytically.
-    The frequency mesh is tuned to the Figure 3(b) designs.
+    The frequency mesh is tuned to the Figure 2(b) designs.
     """
     n, eps = design(n, eps)
     # Also validate the weights and theta.
