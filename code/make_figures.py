@@ -117,10 +117,10 @@ def assemble(name, panels, legends=None):
 
 def weightlines(a, d, x):
     for key, sty, lab in [
-        ("inverse_variance", "-", "Inverse variance"),
-        ("privacy_adjusted", "--", "Minimum rule"),
-        ("variance_scaled_min", (0, (5, 1, 1, 1)), "Variance-scaled minimum"),
-        ("sample_size", "-.", "Sample size"),
+        ("inverse_variance", "-", "Inverse-variance (optimal)"),
+        ("privacy_adjusted", "--", "Li et al. weights"),
+        ("variance_scaled_min", (0, (5, 1, 1, 1)), "Variance-scaled variant"),
+        ("sample_size", "-.", "Sample-size"),
         ("equal", ":", "Equal"),
     ]:
         a.plot(
@@ -152,7 +152,7 @@ f, a = panel("(b)")
 weightlines(a, D, "h")
 a.set_xlim(0, 1)
 a.set_ylim(0.65, 1.04 * max(D.sample_size_ratio.max(), D.equal_ratio.max()))
-a.set_xlabel(r"Budget heterogeneity $h$")
+a.set_xlabel(r"Budget spread $h$")
 a.set_ylabel("MSE / minimum linear MSE")
 save(f, "fig2b")
 assemble("fig2_weights", ["fig2a", "fig2b"], ["legend2"])
@@ -280,9 +280,9 @@ for rho, lab, s in [(-0.8, "(a)", "neg"), (0, "(b)", "zero"), (0.8, "(c)", "pos"
     f, a = panel(lab)
     t = D[D.rho == rho]
     for col, ls, title in [
-        ("privacy_adjusted_ratio", "--", "Minimum rule"),
-        ("variance_scaled_min_ratio", "-", "Variance-scaled minimum"),
-        ("sample_size_ratio", "-.", "Sample size"),
+        ("privacy_adjusted_ratio", "--", "Li et al. weights"),
+        ("variance_scaled_min_ratio", "-", "Variance-scaled variant"),
+        ("sample_size_ratio", "-.", "Sample-size"),
         ("equal_ratio", ":", "Equal"),
     ]:
         vals = np.sort(t[col])
@@ -304,8 +304,8 @@ B = read("joining_frontiers")
 f, a = panel()
 q = D.pivot(index="epsilon0", columns="n0", values="optimal_relative_change")
 im = a.pcolormesh(q.columns, q.index, 100 * q.values, shading="auto")
-a.plot(B.n0, B.equal_budget_boundary, ls="--", label="Equal-weight boundary")
-a.plot(B.n0, B.sample_budget_boundary, ls="-", label="Sample-weight boundary")
+a.plot(B.n0, B.equal_budget_boundary, ls="--", label="Equal weighting")
+a.plot(B.n0, B.sample_budget_boundary, ls="-", label="Sample-size weighting")
 logs(a, ticks=[10, 100, 1000])
 logs(a, "y", [0.005, 0.05, 0.5, 2])
 a.set_ylim(0.005, 2)

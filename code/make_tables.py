@@ -72,11 +72,11 @@ rows = []
 for r in m.itertuples():
     title = "Opposite ordering" if r.assignment == "opposite_order" else "Same ordering"
     for k, lab in [
-        ("optimal", "Inverse variance"),
-        ("sample_size", "Sample size"),
+        ("optimal", "Inverse-variance (optimal)"),
+        ("sample_size", "Sample-size"),
         ("equal", "Equal"),
-        ("min", "Minimum rule"),
-        ("scaled_min", "Variance-scaled minimum"),
+        ("min", "Li et al. weights"),
+        ("scaled_min", "Variance-scaled variant"),
     ]:
         rows.append(
             title
@@ -88,10 +88,10 @@ for r in m.itertuples():
         )
         title = ""
 s += table(
-    "Assignment of the fixed multisets in Table~\\ref{tab:base}. Absolute worst-case MSEs and ratios to the inverse-variance MSE are shown together. The same-order equal-weight case is deliberately extreme; its MSE exceeds the constant estimator's $1/4$. The variance-scaled minimum rule remains near the optimum in both assignments.",
+    "Assignment of the fixed multisets in Table~\\ref{tab:base}. Absolute worst-case MSEs and ratios to the inverse-variance MSE are shown together. The same-order equal-weight case is deliberately extreme; its MSE exceeds the constant estimator's $1/4$. Our variance-scaled variant remains near the optimum in both assignments.",
     "tab:assignments",
     "llrr",
-    "Assignment & Weighting rule & MSE & MSE / minimum linear MSE",
+    "Assignment & Weighting rule & MSE & MSE / optimum",
     rows,
 )
 b = df("base_configuration")
@@ -126,10 +126,10 @@ s += table(
 )
 e = df("estimation_monte_carlo")
 names = {
-    "optimal": "Inverse variance",
-    "inverse_variance": "Inverse variance",
-    "sample": "Sample size",
-    "sample_size": "Sample size",
+    "optimal": "Inverse-variance (optimal)",
+    "inverse_variance": "Inverse-variance (optimal)",
+    "sample": "Sample-size",
+    "sample_size": "Sample-size",
     "equal": "Equal",
 }
 rows = [
