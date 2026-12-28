@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 from partition_figure import partition_figure
+from weighting_figure import weighting_figure
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -115,47 +116,11 @@ def assemble(name, panels, legends=None):
     out.close()
 
 
-def weightlines(a, d, x):
-    for key, sty, lab in [
-        ("inverse_variance", "-", "Inverse-variance (optimal)"),
-        ("privacy_adjusted", "--", "Li et al. weights"),
-        ("variance_scaled_min", (0, (5, 1, 1, 1)), "Variance-scaled variant"),
-        ("sample_size", "-.", "Sample-size"),
-        ("equal", ":", "Equal"),
-    ]:
-        a.plot(
-            d[x],
-            d[key + "_ratio"],
-            linestyle=sty,
-            label=lab,
-            marker="." if key == "variance_scaled_min" else None,
-            markevery=12,
-        )
-
-
 # Figure 1
 save(partition_figure(read), "fig1_partition")
 
 # Figure 2
-D = read("weighting_common_budget")
-f, a = panel("(a)")
-weightlines(a, D, "epsilon")
-logs(a, ticks=[0.005, 0.02, 0.1, 0.5, 2])
-logs(a, "y", [1, 2, 5, 10, 30])
-a.set_ylim(0.92, 37)
-a.set_xlabel(r"Common privacy budget $\varepsilon$")
-a.set_ylabel(r"MSE / minimum linear MSE")
-legend(a, "legend2", height=0.4, ncol=3)
-save(f, "fig2a")
-D = read("weighting_heterogeneous_budget")
-f, a = panel("(b)")
-weightlines(a, D, "h")
-a.set_xlim(0, 1)
-a.set_ylim(0.65, 1.04 * max(D.sample_size_ratio.max(), D.equal_ratio.max()))
-a.set_xlabel(r"Budget spread $h$")
-a.set_ylabel("MSE / minimum linear MSE")
-save(f, "fig2b")
-assemble("fig2_weights", ["fig2a", "fig2b"], ["legend2"])
+save(weighting_figure(read), "fig2_weights")
 
 
 # Supplementary panels, each retains its relevant legend.
